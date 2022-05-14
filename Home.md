@@ -1,3 +1,4 @@
+<h1 style="text-align: center">浙江大学自动健康打卡AutoCard</h1>
 <div style="text-align: center">
 
 ![AUR](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
@@ -151,47 +152,47 @@ bash startup.sh              # 方式二，运行上面说的shell脚本启动�
 
 - 创建执行具体任务的脚本`start.bat`:
 
-  ```bat
-  # windows的cd命令在切换位于不同盘的路径时需要先切换盘符
-  E:
-  cd E:\autocard-1.4.7
-  java -jar autocard-1.4.7.jar
-  ```
+```bat
+# windows的cd命令在切换位于不同盘的路径时需要先切换盘符
+E:
+cd E:\autocard-1.4.7
+java -jar autocard-1.4.7.jar
+```
 
 - 在`E:\autocard_1.4.7`路径下创建一个和WinSW.Net4.xml(这里的文件名应当和你下载的WinSW.NetX.exe同名，X为4或2)，填写内容如下：
 
-  ```xml
-  <service>
-    <id>autocard_java</id>
-    <name>autocard_java</name>
-    <description>autocard_java</description>
-    <!--该服务将执行的批处理文件所在路径-->
-    <executable>start.bat</executable>
-    <log mode="reset"></log>
-    <!--jar文件所在文件夹的路径-->
-    <workingdirectory>E:\autocard-1.4.7</workingdirectory>
-  </service>
-  ```
+```xml
+<service>
+  <id>autocard_java</id>
+  <name>autocard_java</name>
+  <description>autocard_java</description>
+  <!--该服务将执行的批处理文件所在路径-->
+  <executable>start.bat</executable>
+  <log mode="reset"></log>
+  <!--jar文件所在文件夹的路径-->
+  <workingdirectory>E:\autocard-1.4.7</workingdirectory>
+</service>
+```
 
 - 在`E:\autocard_1.4.7`路径下分别创建用于安装、启动、暂停、卸载服务的脚本`service-install.bat`，`service-start.bat`，`service-stop.bat`，`service-uninstall.bat`如下：
 
-  ```bash
-  #service-install.bat
-  WinSW.Net4.exe install
-  pause
-  
-  #service-start.bat
-  WinSW.Net4.exe start
-  pause
-  
-  #service-stop.bat
-  WinSW.Net4.exe stop
-  pause
-  
-  #service-uninstall.bat
-  WinSW.Net4.exe uninstall
-  pause
-  ```
+```bat
+#service-install.bat
+WinSW.Net4.exe install
+pause
+
+#service-start.bat
+WinSW.Net4.exe start
+pause
+
+#service-stop.bat
+WinSW.Net4.exe stop
+pause
+
+#service-uninstall.bat
+WinSW.Net4.exe uninstall
+pause
+```
 
 - 若要启动服务，请先通过`service-install.bat`安装服务，而后通过`service-start.bat`启动服务，程序日志会输出到同文件夹下的`app.log`中。如果希望暂停服务，请通过`service-stop.bat`暂停服务。如果希望卸载服务，请先暂停服务，而后通过`service-uninstall.bat`卸载服务。
 
@@ -211,8 +212,9 @@ Fork本项目（右上角，喜欢的小伙伴麻烦顺手点star支持一下）
 上述环境变量与前述配置文件的参数对应。AutoCard会读取这些环境变量，配置打卡用户。其相较于配置文件的优点在于，配置文件是在github开源显示的，二上述环境变量是加密的。但不支持多个账号配置。
 ![github环境变量](templete/env.png)
 
-如需修改定时，请修改.github/workflows/schedule.yml里的cron表达式，默认设定北京时间09:00。注意github用的是UTC标准时间，而中国是东八区。如果AutoCard项目有更新，可以点击绿色code按钮下面的**Fetch upstream**来拉取更新。当然最新版本的github action具备自动拉取更新的功能。
+如需修改定时，请修改.github/workflows/schedule.yml里的cron表达式。注意github用的是UTC标准时间，而中国是东八区。
 
+如果AutoCard项目有更新，可以点击绿色code按钮下面的**Fetch upstream**来拉取更新。当然最新版本的github action具备自动拉取更新的功能。当显示`This branch is XX commits behind GCS-ZHN/AutoCard:main`时，说明当前项目版本落后于源项目，请手动拉取更新。
 ![fetch_upstream](templete/upstream.png)
 
 ### 方式二：使用json配置文件
@@ -300,8 +302,11 @@ powershell build.ps1  ## windows
 若打卡题目被更新或者你的任何信息情况有变化（如返校），请先手动打卡一次。本项目仅供学习参考。使用时请确保信息的正确性。滥用造成的后果请自行承担。
 
 ## 八、更新记录
+### v1.4.9
+- 修复相关[issue](https://github.com/GCS-ZHN/AutoCard/issues/17)，升级spring组件
+- 自动检测是否打卡，避免重复提交，如需进行提交测试，请设置`testmode: true`。
 ### v1.4.8
-集成支持dddd-ocr（d4-ocr）和tesseract-ocr两种OCR引擎，其中d4-ocr是基于开源项目[sml2h3/ddddocr](https://github.com/sml2h3/ddddocr)提供的预训练模型onnx文件，本人将其用java封装了，不用调用python程序。
+集成支持dddd-ocr（d4-ocr）和tesseract-ocr两种OCR引擎，其中d4-ocr是基于开源项目[sml2h3/ddddocr](https://github.com/sml2h3/ddddocr)提供的预训练模型onnx文件，本人将其用java封装了，不用调用python程序。并修复了相关[issue](https://github.com/GCS-ZHN/AutoCard/issues/16)。
 ### v1.4.7
 2022年5月7日，学校引入图片验证码，特发布此次更新支持验证码识别。同时修复了相关issue的BUG。
 ### v1.4.6
