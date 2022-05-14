@@ -2,7 +2,7 @@
 <div style="text-align: center">
 
 ![AUR](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
-![Java](https://img.shields.io/badge/Java%2014.0.2-passing-success.svg)
+![Java](https://img.shields.io/badge/Java%2011-passing-success.svg)
 ![Maven](https://img.shields.io/badge/Maven%203.6.3-building-success.svg)
 ![Spring](https://img.shields.io/badge/Springboot-1.5.9-blue.svg)
 [![GitHub stars](https://img.shields.io/github/stars/GCS-ZHN/AutoCard.svg?style=social&label=Stars)](https://github.com/GCS-ZHN/AutoCard/)
@@ -13,7 +13,7 @@
 
 ---
 ## 一、项目概述
-本项目为解决浙江大学每日重复的健康打卡而开发，在完成首次手动打卡后，可以自动进行定时打卡。并通过邮件形式提醒通知打卡结果。本项目使用spring-boot、quartz和httpclient开发，使用maven进行项目管理，编译版本为jdk-14.0.2。支持多账户配置，支持利用github action。支持钉钉和邮箱推送打卡结果。如果没有服务器资源，请跳至[三、基于github-action的使用](#三基于github-action的使用)。可以选择d4_ocr或者tesseract_ocr作为OCR引擎识别验证码。
+本项目为浙江大学大学自动健康打卡研究学习项目，在完成首次手动打卡后，可以自动进行定时打卡。并通知打卡结果。本项目使用spring-boot、quartz和httpclient开发，使用maven进行项目管理，编译版本为jdk-11。支持多账户配置，支持利用github action。支持钉钉和邮箱推送打卡结果。如果没有服务器资源，请跳至[三、基于github-action的使用](#三基于github-action的使用)。可以选择d4_ocr或者tesseract_ocr作为OCR引擎识别验证码。
 
 ## 二、基于自建平台的使用
 **STEP 1 用来跑程序的设备**
@@ -22,7 +22,7 @@
 
 **STEP 2 安装java语言**
 
-正如所说，本项目是一个java项目（src文件夹源码文件是*.java），因此需要用户事先安装java语言。作者的发行版用的是jdk-14.0.2，即java SE 14.0.2，[官方下载地址](https://www.oracle.com/java/technologies/javase/jdk14-archive-downloads.html)。根据自己设备的操作系统选择对应的安装包即可（代码最低版本要求是jdk8)。
+正如所说，本项目是一个java项目（src文件夹源码文件是*.java），因此需要用户事先安装java语言。作者的发行版用的是jdk-11 (v1.4.9及以前是jdk-14)，即java SE 11，[官方下载地址](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html)。根据自己设备的操作系统选择对应的安装包即可（代码最低版本要求是jdk8)。
 
 |安装包扩展名 |对应系统                                  |
 |:--------------|:--------------------------------|
@@ -274,7 +274,7 @@ git clone https://github.com/GCS-ZHN/AutoCard.git
 ```
 用任意文本编辑器编辑pom.xml，修改上述配置。
 
-3. 运行打包脚本
+1. 运行打包脚本
 ```shell
 bash build.sh         ## linux
 powershell build.ps1  ## windows
