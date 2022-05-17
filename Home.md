@@ -212,7 +212,7 @@ Fork本项目（右上角，喜欢的小伙伴麻烦顺手点star支持一下）
 上述环境变量与前述配置文件的参数对应。AutoCard会读取这些环境变量，配置打卡用户。其相较于配置文件的优点在于，配置文件是在github开源显示的，二上述环境变量是加密的。但不支持多个账号配置。
 ![github环境变量](templete/env.png)
 
-如需修改定时，请修改.github/workflows/schedule.yml里的cron表达式。注意github用的是UTC标准时间，而中国是东八区。
+如需修改定时，请修改.github/workflows/schedule.yml里的cron表达式。注意github用的是UTC标准时间，而中国是东八区。建议改成`0 1,4 * * *`这样，一天内在UTC 01:00和UTC 04:00各打卡一次，因为github往往容易连接浙大服务器超时。
 
 如果AutoCard项目有更新，可以点击绿色code按钮下面的**Fetch upstream**来拉取更新。当然最新版本的github action具备自动拉取更新的功能。当显示`This branch is XX commits behind GCS-ZHN/AutoCard:main`时，说明当前项目版本落后于源项目，请手动拉取更新。
 ![fetch_upstream](templete/upstream.png)
