@@ -42,7 +42,6 @@
 ----config/
 ------application.json                  ## 用户配置，如账号密码等
 ------log4j2.xml                        ## 日志配置，不用修改
-------tessdata/                         ## 放置OCR模型数据
 ```
 **STEP 4 修改application.json**
 
@@ -97,8 +96,6 @@
     "formvalidation": true,
     // 是否开启预览功能特性
     "enablepreview": false
-    // OCR引擎的选择，可选tesseract_ocr和d4_ocr
-    "ocr": "d4_ocr"
 }
 ```
 邮箱用于打卡的通知，默认使用浙大邮箱，否则需要`mail.smtp`和`mail.port`参数配置为指定第三方邮箱如QQ邮箱的配置。若不配置邮箱信息，将不会邮件提醒。
@@ -293,15 +290,14 @@ powershell build.ps1  ## windows
 1.  用上文提到的Fetch upstream手动完成此次更新(治标不治本)
 2.  修改`.github/workflows/schedule.yml`文件，将其中的`target_repo_token: ${{ secrets.GITHUB_TOKEN }}`使用的token（令牌）换成扩大权限的自定义token，详细介绍和自定义令牌方法参见[Github官方文档](https://docs.github.com/cn/actions/security-guides/automatic-token-authentication#modifying-the-permissions-for-the-github_token)。配置新令牌的权限同[相关issue](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues/12)那样。然后将私人令牌作为前文一样的密钥设置，利用设置了一个MY_TOKEN的密钥，然后将上面的`GITHUB_TOKEN`替换为`MY_TOKEN`。
 
-- 缺失libtesseract.so共享库
-  
-
-在linux环境中，如果选择使用tesseract-ocr引擎，需要自己部属安装tesseract，相关教程可以参考[tesseract-ocr主页](https://tesseract-ocr.github.io/tessdoc/Home.html)。
-
 ## 七、注意
 若打卡题目被更新或者你的任何信息情况有变化（如返校），请先手动打卡一次。本项目仅供学习参考。使用时请确保信息的正确性。滥用造成的后果请自行承担。
 
 ## 八、更新记录
+### V1.4.10
+- 移除了验证码及ocr功能模块，因为学校移除了验证码
+- 设定定时每天为UTC 01:00 和 UTC 04:00两次打卡，因为github action稳定性不好
+- 正式发布基于jdk 11 LTS的release版本
 ### v1.4.9
 - 修复相关[issue](https://github.com/GCS-ZHN/AutoCard/issues/17)，升级spring组件
 - 自动检测是否打卡，避免重复提交，如需进行提交测试，请设置`testmode: true`。
