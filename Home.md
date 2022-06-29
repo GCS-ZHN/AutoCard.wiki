@@ -13,7 +13,7 @@
 
 ---
 ## 一、项目概述
-本项目为浙江大学大学自动健康打卡研究学习项目，在完成首次手动打卡后，可以自动进行定时打卡。并通知打卡结果。本项目使用spring-boot、quartz和httpclient开发，使用maven进行项目管理，编译版本为jdk-11。支持多账户配置，支持利用github action。支持钉钉和邮箱推送打卡结果。如果没有服务器资源，请跳至[三、基于github-action的使用](#三基于github-action的使用)。可以选择d4_ocr或者tesseract_ocr作为OCR引擎识别验证码。
+本项目为浙江大学大学自动健康打卡研究学习项目，在完成首次手动打卡后，可以自动进行定时打卡。并通知打卡结果。本项目使用spring-boot、quartz和httpclient开发，使用maven进行项目管理，编译版本为jdk-11。支持多账户配置，支持利用github action。支持钉钉和邮箱推送打卡结果。如果没有服务器资源，请跳至[三、基于github-action的使用](#三基于github-action的使用)或[四、基于阿里云在线IDE的使用](#四基于阿里云在线IDE的使用)。可以选择d4_ocr或者tesseract_ocr作为OCR引擎识别验证码。
 
 ## 二、基于自建平台的使用
 **STEP 1 用来跑程序的设备**
@@ -234,7 +234,21 @@ Fork本项目（右上角，喜欢的小伙伴麻烦顺手点star支持一下）
 - action/autocard.jar程序包被更新
 - AUTOCARD_CACHE_FLAG值被修改
 
-## 四、额外参数
+## 四、基于阿里云在线IDE的使用
+研究发现，可以使用[阿里云在线IDE](https://ide.aliyun.com/)来白嫖服务器资源，同时没有action在境外时长访问超时的问题，具体能跑多久暂不清楚。步骤也十分简单：
+- 注册并登录阿里云在线IDE平台
+- 新建工作空间，选择“通用git”，源码地址为本项目地址“https://github.com/GCS-ZHN/AutoCard.git”，技术栈选择Java 11。
+- 会进入到一个类似pycharm的IDE，打开终端(terminal)
+- 输入`bash build.sh`构建AutoCard项目，会自动下载依赖并构建项目
+- 修改`config/application.json`配置
+- 运行`java -jar target/autocard-*.jar`启动打卡
+- 可以关闭网页，是保持后台运行的，想再次进入只需要点击创建的工作空间就好（显示running）。
+
+![new workspace](templete/aliyun_ws1.png)
+![new workspace](templete/aliyun_ws2.png)
+![run autocard](templete/aliyun_ws3.png)
+
+## 五、额外参数
 - app.autoCard.cronExpresssion
 
 该参数可以统一修改了默认的cron表达式。每个用户如果配置各自的cron，那么定时任然按照用户配置。注意示例中的引号。
@@ -252,7 +266,7 @@ java -jar autocard-XXX.jar --app.zjuClient.cookieCached=true
 
 该参数指定为true时，即代表立即运行打卡任务，结束后自动退出程序。配置github action的定时功能，可以实现定时打卡。
 
-## 五、自己打包
+## 六、自己打包
 若用户需要使用低版本如jdk 1.8，需要在对应版本（安装对应版本jdk并修改pom.xml中版本信息）下重新编译打包maven项目（要求用户得安装了[maven](https://maven.apache.org/download.cgi)），建议配置maven工具的镜像为阿里云（这样首次打包时下载依赖库会快一点，[阿里云教程](https://maven.aliyun.com/mvn/guide)）。
 
 1. 克隆或下载本项目
@@ -278,7 +292,7 @@ powershell build.ps1  ## windows
 ```
 根据平台，运行打包脚本。会产生一个release子文件夹。不过个人没有macOS，故没有编写macOS打包脚本，用户可以直接执行`mvn package spring-boot:repackage`打包生成jar文件，然后按照前面的目录结构放置。
 
-## 六、可能的问题
+## 七、可能的问题
 - java.lang.reflect.InaccessibleObjectException
 
 这是与java模块化有关的问题，采用java 16等很新的java版本可能会抛出，解答详细请看[相关issue](https://gitee.com/GCSZHN/AutoCard/issues/I42IF9)。修改时请将startup.sh中的java命令一并修改。
@@ -290,10 +304,10 @@ powershell build.ps1  ## windows
 1.  用上文提到的Fetch upstream手动完成此次更新(治标不治本)
 2.  修改`.github/workflows/schedule.yml`文件，将其中的`target_repo_token: ${{ secrets.GITHUB_TOKEN }}`使用的token（令牌）换成扩大权限的自定义token，详细介绍和自定义令牌方法参见[Github官方文档](https://docs.github.com/cn/actions/security-guides/automatic-token-authentication#modifying-the-permissions-for-the-github_token)。配置新令牌的权限同[相关issue](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues/12)那样。然后将私人令牌作为前文一样的密钥设置，利用设置了一个MY_TOKEN的密钥，然后将上面的`GITHUB_TOKEN`替换为`MY_TOKEN`。
 
-## 七、注意
+## 八、注意
 若打卡题目被更新或者你的任何信息情况有变化（如返校），请先手动打卡一次。本项目仅供学习参考。使用时请确保信息的正确性。滥用造成的后果请自行承担。
 
-## 八、更新记录
+## 九、更新记录
 ### V1.4.10
 - 移除了验证码及ocr功能模块，因为学校移除了验证码
 - 设定定时每天为UTC 01:00 和 UTC 04:00两次打卡，因为github action稳定性不好
@@ -346,10 +360,10 @@ powershell build.ps1  ## windows
 ### v1.3.3
 2021年8月5日，学校健康打卡平台代码逻辑有变化（感兴趣去看一下它JS源码），AutoCard进行针对性升级。原先版本会一直提示重复打卡。
 
-## 九、更新计划
+## 十、更新计划
 - [ ] 支持从命令行获取配置信息
 - [X] 支持利用github仓库secrets获取配置
 - [ ] 支持Sock5代理
 
-## 十、反馈
+## 十一、反馈
 任何使用问题，欢迎加入[Telegram交流群](https://t.me/zjuers)交流。喜欢的小伙伴就给个star支持一下吧。
