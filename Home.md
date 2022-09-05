@@ -7,7 +7,6 @@
 ![Spring](https://img.shields.io/badge/Springboot-1.5.9-blue.svg)
 [![GitHub stars](https://img.shields.io/github/stars/GCS-ZHN/AutoCard.svg?style=social&label=Stars)](https://github.com/GCS-ZHN/AutoCard/)
 [![GitHub forks](https://img.shields.io/github/forks/GCS-ZHN/AutoCard.svg?style=social&label=Fork)](https://github.com/GCS-ZHN/AutoCard/)
-[![Gitee star](https://gitee.com/GCSZHN/AutoCard/badge/star.svg?theme=white)](https://gitee.com/GCSZHN/AutoCard/)
 
 </div>
 
@@ -33,7 +32,7 @@
 
 **STEP 3 下载作者提供的发行版**
 
-在[gitee](https://gitee.com/GCSZHN/AutoCard/releases/)或[github](https://github.com/GCS-ZHN/AutoCard/releases)的项目发行版页面，下载最新的发行版（autocard-XXX.zip，XXX为版本号）。并解压。可以看到解压后目录结构如下
+在[github](https://github.com/GCS-ZHN/AutoCard/releases)的项目发行版页面，下载最新的发行版（autocard-XXX.zip，XXX为版本号）。并解压。可以看到解压后目录结构如下
 ```txt
 --autocard-XXX/
 ----autocard-XXX.jar                    ## 核心java程序，是编译后打包的jar包
@@ -274,11 +273,10 @@ java -jar autocard-XXX.jar --app.zjuClient.cookieCached=true
 
 1. 克隆或下载本项目
 
-在github或gitee中，都提供了项目的clone、fork或者直接下载zip，下载完成后进入目录。
+在github中提供了项目的clone、fork或者直接下载zip，下载完成后进入目录。
 
 利用git工具，命令行下克隆项目
 ```shell
-git clone https://gitee.com/GCSZHN/AutoCard.git
 git clone https://github.com/GCS-ZHN/AutoCard.git
 ```
 2. 修改pom.xml
@@ -298,7 +296,11 @@ powershell build.ps1  ## windows
 ## 七、可能的问题
 - java.lang.reflect.InaccessibleObjectException
 
-这是与java模块化有关的问题，采用java 16等很新的java版本可能会抛出，解答详细请看[相关issue](https://gitee.com/GCSZHN/AutoCard/issues/I42IF9)。修改时请将startup.sh中的java命令一并修改。
+这是与java模块化有关的问题，采用java 16等很新的java版本可能会抛出，请修改jvm参数如下
+```bash
+java --add-opens java.base/java.lang=ALL-UNNAMED -jar autocard.jar
+```
+。修改时请将startup.sh中的java命令一并修改。
 
 - refusing to allow a GitHub App to create or update workflow `.github/workflows/schedule.yml` without `workflows` permission
 
