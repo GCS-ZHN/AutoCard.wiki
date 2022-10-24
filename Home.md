@@ -204,7 +204,7 @@ Fork本项目（右上角，喜欢的小伙伴麻烦顺手点star支持一下）
 - **AUTOCARD_DINGTALK_URL** 打卡的钉钉推送URL
 - **AUTOCARD_DINGTALK_SECRET** 打卡的钉钉推送密钥
 - **AUTOCARD_DELAY** 是否随机延迟打卡
-- **AUTOCARD_CACHE_FLAG** 用于程序缓存输出提供一个索引，任意值即可，例如设为1
+- **AUTOCARD_CACHE_FLAG** 用于程序缓存输出提供一个索引，任意值即可，例如设为1 (已过时，可以不用设)
 - **AUTOCARD_MAX_TRIAL** 打卡失败最大重试次数，默认是3次
 - **AUTOCARD_NICKNAME** 消息通知用昵称，替代真实姓名，可选参数
 
@@ -231,10 +231,11 @@ Fork本项目（右上角，喜欢的小伙伴麻烦顺手点star支持一下）
 - 如需要关闭表单更新检查，参考前文配置`formvalidation:false`。
 - 使用github action打卡，邮件推送在github action中不可使用。
 
-程序缓存在以下三种情况会被清除
+程序缓存在以下四种情况会被清除
 - action/config/application.json配置文件被修改
 - action/autocard.jar程序包被更新
-- AUTOCARD_CACHE_FLAG值被修改
+- AUTOCARD_CACHE_FLAG值被修改。（已过时，不推荐）
+- 在Actions选项卡->Caches管理中手动删除autocard_cache字样的记录。（推荐使用）
 
 ## 四、基于阿里云在线IDE的使用
 研究发现，可以使用[阿里云在线IDE](https://ide.aliyun.com/)来白嫖服务器资源，同时没有action在境外时长访问超时的问题，具体能跑多久暂不清楚。步骤也十分简单：
